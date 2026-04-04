@@ -9,6 +9,7 @@ Players can personalize tanks by selecting a custom color in the main menu. This
 
 
 UI Button Sound Effects
+
 All buttons in the game now play a click sound on press. The AudioManager script handles both background music playback and button click sounds via a single persistent Singleton. The ButtonSoundSetup script automatically registers the click sound handler on every button in the scene, including after scene reloads.
 
 
