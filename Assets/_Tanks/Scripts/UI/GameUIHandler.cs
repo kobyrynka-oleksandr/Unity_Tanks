@@ -198,7 +198,7 @@ namespace Tanks.Complete
                 {
                     playerData.Add(new GameManager.PlayerData()
                     {
-                        TankColor = slot.m_SlotColor,
+                        TankColor = slot.m_AvailableColors[slot.colorIndex],
                         IsComputer = slot.IsComputer,
                         ControlIndex = slot.PlayerControlling,
                         UsedPrefab = slot.TankPrefab,

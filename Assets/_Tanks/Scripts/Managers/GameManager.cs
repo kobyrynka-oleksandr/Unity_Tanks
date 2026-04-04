@@ -37,7 +37,9 @@ namespace Tanks.Complete
         
         [FormerlySerializedAs("m_Tanks")] 
         public TankManager[] m_SpawnPoints;         // A collection of managers for enabling and disabling different aspects of the tanks.
-        
+
+        public BombSpawner bombSpawner;                    // Reference to the BombSpawner, used to reset it when a new round start
+
         private GameState m_CurrentState;
         
         private int m_RoundNumber;                  // Which round the game is currently on.
@@ -176,7 +178,7 @@ namespace Tanks.Complete
             if (m_GameWinner != null)
             {
                 // If there is a game winner, restart the level.
-                SceneManager.LoadScene (0);
+                SceneManager.LoadScene (SceneManager.GetActiveScene().name);
             }
             else
             {
@@ -192,6 +194,7 @@ namespace Tanks.Complete
             // As soon as the round starts reset the tanks and make sure they can't move.
             ResetAllTanks ();
             DisableTankControl ();
+            bombSpawner.ResetAndSpawn();
 
             // Snap the camera's zoom and position to something appropriate for the reset tanks.
             m_CameraControl.SetStartPositionAndSize ();

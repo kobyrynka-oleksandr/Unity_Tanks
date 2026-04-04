@@ -9,8 +9,18 @@ namespace Tanks.Complete
     // to add that tank to the game or not and change who control it (p1, p2 or computer)
     public class StartMenuSlot : MonoBehaviour
     {
-        public Color m_SlotColor;                       // The color the tank in that slot will take
-        
+        [Range(0, 3)]
+        public int colorIndex;                    // The color the tank in that slot will take
+
+        [Header("Color Selection")]
+        public Color[] m_AvailableColors = new Color[]
+{
+            new Color(1f, 0f, 0.03921569f),
+            new Color(0.2704402f, 0.2704402f, 0.2704402f),
+            new Color(0.8657922f, 0.553103f, 0.9937106f),
+            new Color(1f, 0.5821592f, 0.2106916f)
+        };
+
         [Header("References")]
         public RectTransform m_TankPreviewPosition;     // The Transform on which to place the Tank preview so it display at the right place on screen
         public TextMeshProUGUI m_TankStats;             // The Text to use to display the tank stats
@@ -21,6 +31,12 @@ namespace Tanks.Complete
         public Button m_P2ControlButton;                // the button that make this tank controlled by p2
         public Button m_ComputerControlButton;          // the button that make this tank controlled by the computer
         public Button m_OffControlButton;               // the button that remove that tank from the currently used tanks
+
+        [Header("Color Buttons")]
+        public Button m_RedColorButton;
+        public Button m_GreyColorButton;
+        public Button m_PurpleColorButton;
+        public Button m_OrangeColorButton;
 
         public Image BackgroundImage;                   // The Image that is the background of the whole slot
         public Sprite OpenSlotBackground;               // The sprite to use when the slot is open (still not used by anyone)
@@ -47,6 +63,11 @@ namespace Tanks.Complete
             }
 
             BackgroundImage.sprite = OpenSlotBackground;
+
+            m_RedColorButton.onClick.AddListener(() => SetColor(0));
+            m_GreyColorButton.onClick.AddListener(() => SetColor(1));
+            m_PurpleColorButton.onClick.AddListener(() => SetColor(2));
+            m_OrangeColorButton.onClick.AddListener(() => SetColor(3));
         }
         
         private void Update()
@@ -150,7 +171,7 @@ namespace Tanks.Complete
                     if (renderer.materials[j].name.Contains("TankColor"))
                     {
                         // Set its color to the slot color
-                        renderer.materials[j].color = m_SlotColor;
+                        renderer.materials[j].color = m_AvailableColors[colorIndex];
                     }
                 }
             }
@@ -160,6 +181,22 @@ namespace Tanks.Complete
             foreach (var source in audioSource)
             {
                 Destroy(source);
+            }
+        }
+        public void SetColor(int indexOfNewColor)
+        {
+            colorIndex = indexOfNewColor;
+            Color newColor = m_AvailableColors[colorIndex];
+            if (TankPreview == null) return;
+
+            MeshRenderer[] renderers = TankPreview.GetComponentsInChildren<MeshRenderer>();
+            foreach (var renderer in renderers)
+            {
+                for (int j = 0; j < renderer.materials.Length; ++j)
+                {
+                    if (renderer.materials[j].name.Contains("TankColor"))
+                        renderer.materials[j].color = newColor;
+                }
             }
         }
     }
